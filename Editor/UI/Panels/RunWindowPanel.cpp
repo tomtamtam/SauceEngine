@@ -10,14 +10,14 @@ RunWindowPanel::RunWindowPanel(EditorContext &ctx)
 
 void RunWindowPanel::OnImGui()
 {
-   ImGui::SetNextWindowSize(ImVec2(140, 35), ImGuiCond_Always);
+   ImGui::SetNextWindowSize(ImVec2(205, 35), ImGuiCond_Always);
    ImGui::Begin("RunWindow", nullptr, FLOATING_FLAGS);
        if(ImGui::Button("Run"))
        {
 			m_Ctx.actions.Invoke(ActionType::RUN);
        }
        ImGui::SameLine();
-       if(ImGui::Button("Run current Scene"))
+       if(ImGui::Button("Run current"))
        {
 			m_Ctx.actions.Invoke(ActionType::RUN_CURRENT);
        }

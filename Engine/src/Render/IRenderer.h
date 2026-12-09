@@ -15,6 +15,12 @@
 
 namespace Sauce
 {
+	enum class RenderMode
+	{
+		RASTERIZED,
+		AGI
+	};
+
 	class IRenderer
 	{
 	public:

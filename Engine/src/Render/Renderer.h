@@ -35,6 +35,7 @@ namespace Sauce
         void Draw();
 
         void SetMainShader(std::shared_ptr<Shader>);
+		inline std::shared_ptr<Shader> GetShader() const { return m_MainShader; }
 
         void Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh);
 

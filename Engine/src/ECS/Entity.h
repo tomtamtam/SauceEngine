@@ -40,7 +40,7 @@ namespace Sauce
         template<typename T>
         void RemoveComponent()
         {
-            return m_Scene->m_Registry.remove<T>(m_EntityHandle);
+            m_Scene->m_Registry.remove<T>(m_EntityHandle);
         }
 
         inline TransformComponent &Transform() { return GetComponent<TransformComponent>(); }

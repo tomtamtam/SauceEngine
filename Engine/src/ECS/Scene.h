@@ -45,6 +45,7 @@ namespace Sauce
         void Update(float dt);
 
         std::shared_ptr<InputSystem> GetInputSystem();
+        std::shared_ptr<IRenderer> GetRenderer();
         void SetInputSystem(std::shared_ptr<InputSystem> inputSystem);
 
         void OnResize(uint32_t width, uint32_t height);
@@ -57,7 +58,6 @@ namespace Sauce
         std::shared_ptr<IRenderer> m_Renderer;
         std::shared_ptr<InputSystem> m_InputSystem;
         uint32_t m_WindowWidth, m_WindowHeight;
-        json m_Assets;
 
         friend class SceneSerializer;
     };

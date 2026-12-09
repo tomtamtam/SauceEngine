@@ -1,13 +1,16 @@
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
+#include <cstdint>
 #include <print>
 
 #include <filesystem>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "AssetSystem.h"
+#include "Log.h"
 
 #include "Engine/vendor/utils_hpp/escapes.hpp"
 
@@ -31,15 +34,16 @@ namespace Sauce
 
 	void AssetSystem::PushAssets(json j)
 	{
+		LOG_INFO("Pushing Assets");
 		for(size_t i{}; i < j.size(); i++)
 		{
 			std::string path = j[i];
 			Asset asset {GetTypeByPath(path), path};
 			m_AssetsToLoad.push_back(asset);
 		}
-	}
+        }
 
-	AssetType AssetSystem::GetTypeByPath(const std::string &path)
+        AssetType AssetSystem::GetTypeByPath(const std::string &path)
 	{
 		if(path.ends_with(".mesh.json")) return AssetType::MESH_JSON;
 		else if(path.ends_with(".glb")) return AssetType::MESH_GLB;
@@ -49,6 +53,7 @@ namespace Sauce
 
 	void AssetSystem::LoadAssets()
 	{
+		LOG_INFO("Loading Assets");
 		for(auto a : m_AssetsToLoad)
 		{
 			switch (a.type)
@@ -69,6 +74,7 @@ namespace Sauce
 					break;
 			}
 		}
+		m_AssetsToLoad.clear();
 	}
 
 	std::optional<std::unique_ptr<Import>> AssetSystem::CreateImportFile(const std::string &path)
@@ -79,7 +85,7 @@ namespace Sauce
 			std::println("{} file to import is no valid file '{}'", Escapes::ColoredText("ERROR: ", Escapes::RED), path);
 			return {};
 		}
-		
+
 		Assimp::Importer importer;
 
 		const aiScene * scene { importer.ReadFile(path, aiProcess_GenSmoothNormals | aiProcess_CalcTangentSpace | aiProcess_Triangulate | aiProcess_ImproveCacheLocality | aiProcess_SortByPType) };
@@ -137,5 +143,35 @@ namespace Sauce
 			}
 		}
 		return import;
+	}
+
+	uint32_t AssetSystem::GetTextureSlotByName(const std::string &name)
+	{
+		for(auto &t : p_Textures)
+		{
+			if(t.second.name == name)
+				return t.second.texture->GetSlot();
+		}
+		return 0;
+	}
+
+	json AssetSystem::GetAssetsJson()
+	{
+	    std::vector<std::string> paths;
+	    for(const auto &t : p_Textures)
+		{
+		    paths.push_back(t.second.name);
+		}
+
+		for(const auto &m : p_Meshes)
+		{
+            paths.push_back(m.second.name);
+		}
+
+		json jPaths;
+		for(uint32_t i{}; i < paths.size(); i++)
+		    jPaths[i] = paths[i];
+
+		return jPaths;
 	}
 }

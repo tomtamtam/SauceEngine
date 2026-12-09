@@ -13,6 +13,7 @@
 #include "Editor/UI/Core/Console.h"
 #include "Editor/UI/Core/EditorCam.h"
 #include "Editor/UI/Core/Project.h"
+#include "Editor/UI/Core/Settings.h"
 
 #include "Platform/Linux/ImGui/Renderer.h"
 
@@ -50,6 +51,7 @@ public:
 	Project project;
 	CommandStack commandStack;
 	Actions actions;
+	Settings settings;
 
 	EditorCam cam;
 

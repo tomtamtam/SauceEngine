@@ -24,7 +24,7 @@ namespace Sauce
 	constexpr uint32_t CUBE_UUID {0};
 	constexpr uint32_t PLANE_UUID {1};
 	constexpr uint32_t CYLINDER_UUID {2};
-	
+
 	constexpr uint32_t EXTENSION_LENGTH {4};
 
 	enum class AssetType
@@ -73,7 +73,9 @@ namespace Sauce
 		size_t p_MeshCount {}, p_TextureCount {};
 
 		void PushAssets(json j);
+		json GetAssetsJson();
 		void LoadAssets();
+		uint32_t GetTextureSlotByName(const std::string &name);
 	private:
 		std::vector<Asset> m_AssetsToLoad;
 		std::vector<Import> m_Imports;

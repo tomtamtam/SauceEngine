@@ -11,25 +11,27 @@ uniform mat4 u_Proj;
 uniform mat4 u_View;
 
 out vec4 v_Color;
-out vec3 v_UV;
+out vec2 v_UV;
 
 void main()
 {
-    v_UV = a_UV;
+    v_UV = a_UV.xy;
     v_Color = vec4(0.5f + a_Normals.x / 2, 0.5f + a_Normals.y / 2, 0.5f + a_Normals.z / 2, 1.0f);
     gl_Position = u_Proj * u_View * u_Transform * vec4(a_Position, 1.0f);
 }
 
 #define fragment
 
-#version 330 core
+version 330 core
 
 in vec4 v_Color;
-in vec3 v_UV;
+in vec2 v_UV;
+
+uniform sampler2D u_Texture;
 
 out vec4 FragColor;
 
 void main()
 {
-    FragColor = v_Color;
+    FragColor = texture(u_Texture, v_UV);;
 }

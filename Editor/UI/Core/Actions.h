@@ -14,6 +14,7 @@ enum class ActionType
 	COMPILE,
 	RUN,
 	RUN_CURRENT,
+	OPEN_CODE,
 
 	SHOW_RUN_WINDOW,
 	SHOW_VIEWPORT,

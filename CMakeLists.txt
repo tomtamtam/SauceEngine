@@ -31,6 +31,9 @@ set(GLFW_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(glfw)
 
+#CURL
+find_package(CURL REQUIRED)
+
 #GLM
 FetchContent_Declare(
     glm
@@ -136,6 +139,15 @@ set_target_properties(nativefiledialog PROPERTIES
     C_STANDARD 11
 )
 
+#UTILS
+add_library(SauceUtils SHARED
+    ${CMAKE_SOURCE_DIR}/Util/Fetch.cpp
+)
+
+target_link_libraries(SauceUtils PRIVATE
+    CURL::libcurl
+)
+
 #ENGINE (Shared Library)
 add_library(SauceEngine SHARED
     ${CMAKE_SOURCE_DIR}/Engine/src/Core/UUID.cpp
@@ -150,6 +162,7 @@ add_library(SauceEngine SHARED
     ${CMAKE_SOURCE_DIR}/Engine/src/Render/Texture.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Render/Shader.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/ECS/Scene.cpp
+    ${CMAKE_SOURCE_DIR}/Engine/src/ECS/ScriptableEntity.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/ECS/Entity.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Core/ScriptEngine.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Core/SceneSerializer.cpp
@@ -204,9 +217,10 @@ add_executable(sauce-editor
 
     ${CMAKE_SOURCE_DIR}/Editor/UI/App/EditorApp.cpp
     ${CMAKE_SOURCE_DIR}/Editor/UI/App/ProjectSelector.cpp
-    
+
     ${CMAKE_SOURCE_DIR}/Editor/UI/Core/CommandStack.cpp
     ${CMAKE_SOURCE_DIR}/Editor/UI/Core/Actions.cpp
+    ${CMAKE_SOURCE_DIR}/Editor/UI/Core/Settings.cpp
 
     ${CMAKE_SOURCE_DIR}/Editor/UI/Panels/AssetBrowserPanel.cpp
     ${CMAKE_SOURCE_DIR}/Editor/UI/Panels/ConsolePanel.cpp
@@ -217,6 +231,7 @@ add_executable(sauce-editor
     ${CMAKE_SOURCE_DIR}/Editor/UI/Panels/ToolBarPanel.cpp
     ${CMAKE_SOURCE_DIR}/Editor/UI/Panels/ViewportPanel.cpp
 
+    ${CMAKE_SOURCE_DIR}/Engine/vendor/imgui/misc/cpp/imgui_stdlib.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Platform/Linux/ImGui/Renderer.cpp
 
     ${CMAKE_SOURCE_DIR}/Engine/vendor/json/json.cpp

@@ -33,7 +33,6 @@ namespace Sauce
         json jScene;
         jScene["name"] = m_Scene->m_Name;
         jScene["id"] = (uint64_t)m_Scene->m_ID;
-        jScene["assets"] = m_Scene->m_Assets;
 
         auto view = m_Scene->m_Registry.view<UUIDComponent>();
 
@@ -57,7 +56,7 @@ namespace Sauce
 					for(size_t i{}; i < uuid->childeren.size(); i++)
 					{
 						jUUID["values"][VIDX::CUUID::CHILDEREN][i] = (uint64_t)uuid->childeren[i];
-					}	
+					}
 				}
 				else
 					jUUID["values"][VIDX::CUUID::CHILDEREN] = json::array();
@@ -122,19 +121,21 @@ namespace Sauce
                 jScene["objects"][i]["components"][compCount] = jMesh;
                 compCount ++;
             }
-            
+
             //Texture
             if(auto *tc = m_Scene->m_Registry.try_get<TextureComponent>(e))
             {
             	json jTexture;
             	jTexture["id"] = TEXTURE_CIDX;
-            	jTexture["values"][VIDX::CTexture::ID] = tc->textureId;
+            	jTexture["values"][VIDX::CTexture::SLOT] = tc->slot;
+            	jTexture["values"][VIDX::CTexture::PATH] = tc->path;
             	jScene["objects"][i]["components"][compCount] = jTexture;
             	compCount ++;
             }
 
             i++;
         }
+        jScene["assets"] = m_Scene->p_AssetSystem->GetAssetsJson();
         std::ofstream f(path);
         if(!f.is_open())
         {
@@ -207,7 +208,9 @@ namespace Sauce
             case TEXTURE_CIDX:
             {
             	entity->AddComponent<TextureComponent>();
-            	entity->GetComponent<TextureComponent>().textureId = component["values"][VIDX::CTexture::ID].get<uint32_t>();
+            	entity->GetComponent<TextureComponent>().slot = component["values"][VIDX::CTexture::SLOT].get<uint32_t>();
+            	entity->GetComponent<TextureComponent>().path = component["values"][VIDX::CTexture::PATH].get<std::string>();
+                break;
             }
             default:
                 break;
@@ -232,7 +235,6 @@ namespace Sauce
                 AttachComponent(c, e.get());
             }
         }
-		m_Scene->m_Assets = jScene["assets"];
 		m_Scene->p_AssetSystem->PushAssets(jScene["assets"]);
     }
 }

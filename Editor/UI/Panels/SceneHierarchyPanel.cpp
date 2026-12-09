@@ -1,5 +1,6 @@
 #include "SceneHierarchyPanel.h"
 
+#include "Editor/Shared/ComponentHelpers.h"
 #include "Editor/UI/Core/Context.h"
 
 #include "Editor/UI/Panels/Panel.h"
@@ -70,24 +71,24 @@ void SceneHierarchyPanel::OnImGui()
                     auto e = m_Ctx.scene->m_Registry.create();
                     m_Ctx.scene->m_Registry.emplace_or_replace<Sauce::UUIDComponent>(e, newName);
 
-                    if(THasComponent<Sauce::TransformComponent>(m_Ctx.entity))
+                    if(EditorHelpers::HasComponent<Sauce::TransformComponent>(m_Ctx.scene->m_Registry, m_Ctx.entity))
                     {
-                        DuplicateComponent<Sauce::TransformComponent>(m_Ctx.entity, e);
+                        EditorHelpers::DuplicateComponent<Sauce::TransformComponent>(m_Ctx.scene->m_Registry, m_Ctx.entity, e);
                     }
 
-                    if(THasComponent<Sauce::CameraComponent>(m_Ctx.entity))
+                    if(EditorHelpers::HasComponent<Sauce::CameraComponent>(m_Ctx.scene->m_Registry, m_Ctx.entity))
                     {
-                        DuplicateComponent<Sauce::CameraComponent>(m_Ctx.entity, e);
+                        EditorHelpers::DuplicateComponent<Sauce::CameraComponent>(m_Ctx.scene->m_Registry, m_Ctx.entity, e);
                     }
 
-                    if(THasComponent<Sauce::Script>(m_Ctx.entity))
+                    if(EditorHelpers::HasComponent<Sauce::Script>(m_Ctx.scene->m_Registry, m_Ctx.entity))
                     {
-                        DuplicateComponent<Sauce::Script>(m_Ctx.entity, e);
+                        EditorHelpers::DuplicateComponent<Sauce::Script>(m_Ctx.scene->m_Registry, m_Ctx.entity, e);
                     }
 
-                    if(THasComponent<Sauce::MeshInstance>(m_Ctx.entity))
+                    if(EditorHelpers::HasComponent<Sauce::MeshInstance>(m_Ctx.scene->m_Registry, m_Ctx.entity))
                     {
-                        DuplicateComponent<Sauce::MeshInstance>(m_Ctx.entity, e);
+                        EditorHelpers::DuplicateComponent<Sauce::MeshInstance>(m_Ctx.scene->m_Registry, m_Ctx.entity, e);
                     }
                 }
                 if (ImGui::MenuItem("Delete"))

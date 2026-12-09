@@ -70,6 +70,7 @@ namespace Sauce
 			LOG_INFO(script.Instance->Input? "Instance.Input" : "Instance.Input = NULL");
 			LOG_INFO(m_InputSystem? "Scene.Input" : "Scene.Input = NULL");
 
+			scriptView->get(entity).Instance->InternalInit();
 			scriptView->get(entity).Instance->OnInit();
         }
     }
@@ -141,6 +142,15 @@ namespace Sauce
         for(auto entity : meshView)
         {
             if(!p_AssetSystem->p_Meshes.at(meshView->get(entity).meshId).mesh) continue;
+            //if(m_Registry.all_of<TextureComponent>(entity))
+            //{
+            //    std::println("Texture comp found");
+            //    auto &texture = m_Registry.get<TextureComponent>(entity);
+            //    if(texture.slot == 100)
+            //        texture.slot = p_AssetSystem->GetTextureSlotByName(texture.path);
+
+            //    p_AssetSystem->p_Textures[texture.slot].texture->Bind();
+            //}
             m_Renderer->Submit(m_Registry.get<TransformComponent>(entity), view, proj, *p_AssetSystem->p_Meshes[meshView->get(entity).meshId].mesh);
         }
     }
@@ -153,5 +163,10 @@ namespace Sauce
     void Scene::SetInputSystem(std::shared_ptr<InputSystem> inputSystem)
     {
     	m_InputSystem = inputSystem;
+    }
+
+    std::shared_ptr<IRenderer> Scene::GetRenderer()
+    {
+    	return m_Renderer;
     }
 }

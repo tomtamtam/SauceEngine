@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 
+#include "glm/ext/vector_float3.hpp"
+
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/quaternion.hpp>
 #include <glm/gtx/euler_angles.hpp>
@@ -32,7 +34,8 @@ namespace Sauce
     {
     	namespace CTexture
     	{
-    		constexpr uint32_t ID { 0 };
+    		constexpr uint32_t SLOT { 0 };
+            constexpr uint32_t PATH { 1 };
     	}
 
     	namespace CUUID
@@ -154,6 +157,7 @@ namespace Sauce
 
     struct TextureComponent
     {
-    	uint32_t textureId {};
+    	std::string path { "Image.png" };
+        uint32_t slot { 100 };
     };
 }

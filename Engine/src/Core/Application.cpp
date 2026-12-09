@@ -16,8 +16,6 @@
 
 #include "Render/Shader.h"
 
-#include "Util/Json.h"
-
 #include "nlohmann/json.hpp"
 
 namespace Sauce
@@ -55,7 +53,7 @@ namespace Sauce
 
 		m_Shader = std::make_unique<Shader>("../"+m_DefaultShader);
         m_Renderer->SetShader(*m_Shader);
-        
+
     }
 
     void Application::Terminate()

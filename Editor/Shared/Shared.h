@@ -8,6 +8,7 @@
 #define TRANSFORM_CIDX 1
 #define MESH_INSTANCE_CIDX 2
 #define CAMERA_CIDX 3
+#define TEXTURE_CIDX 4
 
 //Random / UUID
 static std::random_device s_RandomDevice;
