@@ -68,6 +68,7 @@ namespace Sauce
 				case AssetType::IMAGE:
 					p_Textures[p_TextureCount].texture = std::make_unique<Texture>(a.path, true, p_TextureCount + 1);
 					p_Textures[p_TextureCount].name = a.path.substr(0, a.path.size() - EXTENSION_LENGTH);
+	                LOG_INFO("loaded Image: " + p_Textures[p_TextureCount].name);
 					p_TextureCount ++;
 					break;
 				default:

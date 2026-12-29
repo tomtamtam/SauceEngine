@@ -14,6 +14,8 @@
 #include "ECS/Entity.h"
 #include "ECS/ScriptableEntity.h"
 
+#include "Render/Texture.h"
+
 #include "glm/trigonometric.hpp"
 
 #include "glm/ext/matrix_clip_space.hpp"
@@ -98,10 +100,10 @@ namespace Sauce
         glm::mat4 view = {1.0f};
         glm::mat4 proj = {1.0f};
         uint32_t width = 0, height = 0;
-        auto camView = m_Registry.view<CameraComponent>();
+        auto camView = m_Registry.view<const CameraComponent, const TransformComponent>();
         for(auto entity : camView)
         {
-            auto &cam = camView->get(entity);
+            auto cam = camView.get<const CameraComponent>(entity);
             width = cam.Width;
 			height = cam.Height;
 
@@ -122,11 +124,6 @@ namespace Sauce
 
             if(cam.IsMain)
             {
-                if(!m_Registry.all_of<TransformComponent>(entity))
-                {
-                    std::cerr << "Object with component <CameraComponent> has NO component of type <TransformComponent>.\n";
-                    continue;
-                }
                 auto &transform = m_Registry.get<TransformComponent>(entity);
 
                 view = glm::lookAt(transform.Translation, transform.Translation + transform.Rotation, cam.Up);
@@ -138,20 +135,33 @@ namespace Sauce
 			return;
 
         //meshes
-        auto meshView = m_Registry.view<MeshInstance>();
-        for(auto entity : meshView)
-        {
-            if(!p_AssetSystem->p_Meshes.at(meshView->get(entity).meshId).mesh) continue;
-            //if(m_Registry.all_of<TextureComponent>(entity))
-            //{
-            //    std::println("Texture comp found");
-            //    auto &texture = m_Registry.get<TextureComponent>(entity);
-            //    if(texture.slot == 100)
-            //        texture.slot = p_AssetSystem->GetTextureSlotByName(texture.path);
+        auto textured = m_Registry.view<const MeshInstance, const TransformComponent, const TextureComponent>();
+        auto unTextured = m_Registry.view<const MeshInstance, const TransformComponent>(entt::exclude_t<TextureComponent>());
 
-            //    p_AssetSystem->p_Textures[texture.slot].texture->Bind();
-            //}
-            m_Renderer->Submit(m_Registry.get<TransformComponent>(entity), view, proj, *p_AssetSystem->p_Meshes[meshView->get(entity).meshId].mesh);
+        for(auto entity : textured)
+        {
+            auto &mesh = textured.get<const MeshInstance>(entity);
+            auto *meshRef = p_AssetSystem->p_Meshes.at(mesh.meshId).mesh.get();
+            if(!meshRef) continue;
+            auto &texture = textured.get<const TextureComponent>(entity);
+            auto &transform = textured.get<const TransformComponent>(entity);
+
+            p_AssetSystem->p_Textures[texture.slot].texture->Bind();
+
+            m_Renderer->Submit(m_Registry.get<TransformComponent>(entity), view, proj, *meshRef);
+        }
+
+        for(auto entity : unTextured)
+        {
+            auto &mesh = unTextured.get<const MeshInstance>(entity);
+            auto *meshRef = p_AssetSystem->p_Meshes.at(mesh.meshId).mesh.get();
+            if(!meshRef) continue;
+            auto &texture = unTextured.get<const TextureComponent>(entity);
+            auto transform = unTextured.get<const TransformComponent>(entity);
+
+            p_AssetSystem->p_Textures[texture.slot].texture->Bind();
+
+            m_Renderer->Submit(transform, view, proj, *meshRef);
         }
     }
 

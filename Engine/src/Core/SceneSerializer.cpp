@@ -125,6 +125,7 @@ namespace Sauce
             //Texture
             if(auto *tc = m_Scene->m_Registry.try_get<TextureComponent>(e))
             {
+                std::println("texture found");
             	json jTexture;
             	jTexture["id"] = TEXTURE_CIDX;
             	jTexture["values"][VIDX::CTexture::SLOT] = tc->slot;
