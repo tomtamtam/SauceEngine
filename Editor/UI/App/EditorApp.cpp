@@ -5,6 +5,7 @@
 
 #include "EditorApp.h"
 
+#include "ECS/Components.h"
 #include "Editor/Shared/RunCommand.h"
 #include "imgui.h"
 
@@ -63,6 +64,12 @@ EditorApp::EditorApp(EditorContext &ctx)
 	AssignActions();
 }
 
+EditorApp::~EditorApp()
+{
+    delete m_Context.cam.cam;
+    delete m_Context.cam.transform;
+}
+
 void EditorApp::Run(const std::string &path)
 {
 	m_Context.project.Validate(path);
@@ -77,9 +84,9 @@ void EditorApp::Run(const std::string &path)
     m_Context.frameBuffer = std::make_shared<Sauce::FrameBuffer>(200, 200);
 	m_Context.frameBuffer->Unbind();
 
-    m_Context.cam.cam = {{0.0f, 1.0f, 0.0f}, 60.0f, 200, 200, true, false};
-    m_Context.cam.transform.Translation = {0.0f, 0.0f, 3.0f};
-    m_Context.cam.transform.Rotation = {0.0f, 0.0f, -1.0f};
+    m_Context.cam.cam = new Sauce::CameraComponent{{0.0f, 1.0f, 0.0f}, 60.0f, 200, 200, true, false};
+    m_Context.cam.transform->Translation = {0.0f, 0.0f, 3.0f};
+    m_Context.cam.transform->Rotation = {0.0f, 0.0f, -1.0f};
 
     m_Context.sceneSerializer->Deserialze(m_Context.project.path + '/' + m_Context.project.currentScene);
     m_Context.console.Put(MessageType::INFO, std::format("Loaded Scene '{}'", m_Context.project.path));

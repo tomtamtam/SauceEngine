@@ -1,10 +1,12 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <string>
 
 #include "Core/Log.h"
 
+#include "Core/UUID.h"
 #include "ECS/Entity.h"
 
 #include "Input/InputSystem.h"
@@ -20,9 +22,9 @@ namespace Sauce
 			: m_Renderer(renderer)
 		{}
 
-        inline void Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh)
+        inline void Submit(const glm::mat4 &transform, Camera &cam, const Mesh &mesh)
 		{
-			m_Renderer->Submit(transform, view, proj, mesh);
+			m_Renderer->Submit(transform, cam, mesh);
 		}
 	private:
 		std::shared_ptr<IRenderer> m_Renderer;
@@ -68,8 +70,12 @@ namespace Sauce
         	m_Entity.RemoveComponent<T>();
         }
 
+        std::optional<std::shared_ptr<Entity>> GetEntity(const std::string &name);
+        std::optional<std::shared_ptr<Entity>> GetEntity(const UUID &uuid);
+
         std::shared_ptr<Entity> CreateEntity();
         std::shared_ptr<Entity> CreateEntity(const std::string &name);
+        std::optional<Camera> GetMainCamera();
 
         inline TransformComponent &Transform() { return m_Entity.Transform(); }
         inline std::string GetName() {return m_Entity.Name(); }

@@ -57,7 +57,7 @@ namespace Sauce
     		constexpr uint32_t IS_VISIBLE { 0 };
     		constexpr uint32_t ID { 1 };
     	}
-    	
+
     	namespace CCamera
     	{
     		constexpr uint32_t FOV { 0 };
@@ -87,7 +87,7 @@ namespace Sauce
     {
         glm::vec3 Translation;
         glm::vec3 Rotation;
-        glm::vec3 Scale;
+        glm::vec3 Scale = {1, 1, 1};
 
         TransformComponent() = default;
         TransformComponent(const TransformComponent&) = default;
@@ -123,9 +123,10 @@ namespace Sauce
     {
         glm::vec3 Up = {0.0f, 1.f, 0.0f};
 
-        float FOV;
+        float FOV = 60;
         uint32_t Width;
         uint32_t Height;
+        float fNear = 1.0f, fFar = 100.0f;
 
         bool IsMain;
         bool IsAdjustable = true;

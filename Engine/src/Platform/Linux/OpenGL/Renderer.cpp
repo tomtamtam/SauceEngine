@@ -9,11 +9,13 @@
 
 #include "Core/Log.h"
 
+#include "ECS/Components.h"
 #include "Engine/src/Input/InputSystem.h"
 
 #include "Engine/vendor/utils_hpp/escapes.hpp"
 
 #include "GLFW/glfw3.h"
+#include "Render/IRenderer.h"
 
 namespace Sauce::Linux
 {
@@ -140,8 +142,10 @@ namespace Sauce::Linux
     	return glfwWindowShouldClose(m_Window);
     }
 
-    void GLRenderer::Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh)
+    void GLRenderer::Submit(const glm::mat4 &transform, Camera &cam, const Mesh &mesh)
     {
+        auto view = glm::lookAt(cam.transform->Translation, cam.transform->Translation + cam.transform->Rotation, cam.cam->Up);
+        auto proj = glm::perspective(glm::radians(cam.cam->FOV), (float)cam.cam->Width / (float)cam.cam->Height, cam.cam->fNear, cam.cam->fFar);
         mesh.Vao.Bind();
         mesh.Ibo.Bind();
         if(!m_Shader.has_value())
@@ -156,6 +160,16 @@ namespace Sauce::Linux
 
         glDrawElements(GL_TRIANGLES, mesh.Ibo.getCount(), GL_UNSIGNED_INT, nullptr);
     }
+
+	float GLRenderer::GetTime() const
+	{
+		return glfwGetTime();
+	}
+
+	void GLRenderer::PollEvents() const
+	{
+		glfwPollEvents();
+	}
 
 	GLRenderer::GLRenderer()
 	{

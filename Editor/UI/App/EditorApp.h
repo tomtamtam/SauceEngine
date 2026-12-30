@@ -11,7 +11,7 @@ class EditorApp
 {
 public:
 	EditorApp(EditorContext &ctx);
-	~EditorApp() = default;
+	~EditorApp();
 
 	void Run(const std::string &path);
 private:

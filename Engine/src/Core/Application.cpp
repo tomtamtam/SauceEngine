@@ -10,8 +10,6 @@
 #include "Core/Log.h"
 #include "Core/SceneSerializer.h"
 
-#include "GLFW/glfw3.h"
-
 #include "Platform/Linux/OpenGL/Renderer.h"
 
 #include "Render/Shader.h"
@@ -67,8 +65,8 @@ namespace Sauce
 		LOG_INFO("starting Application class");
         Setup();
 
-        m_BeginTime = glfwGetTime();
-        m_EndTime = glfwGetTime();
+        m_BeginTime = m_Renderer->GetTime();
+        m_EndTime = m_Renderer->GetTime();
         m_DT = -1.0f;
 
         m_CurrentScene->Start();
@@ -88,7 +86,7 @@ namespace Sauce
                 m_InputSystem->EndFrame();
             }
 
-            m_EndTime = glfwGetTime();
+            m_EndTime = m_Renderer->GetTime();
             m_DT = m_EndTime - m_BeginTime;
             m_BeginTime = m_EndTime;
         }

@@ -166,6 +166,7 @@ add_library(SauceEngine SHARED
     ${CMAKE_SOURCE_DIR}/Engine/src/ECS/Entity.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Core/ScriptEngine.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Core/SceneSerializer.cpp
+    ${CMAKE_SOURCE_DIR}/Engine/src/Core/StandaloneRuntime.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Input/KeyboardListener.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Input/MouseListener.cpp
     ${CMAKE_SOURCE_DIR}/Engine/src/Input/Gamepad.cpp

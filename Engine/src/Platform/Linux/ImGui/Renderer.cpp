@@ -154,8 +154,10 @@ namespace Sauce::Linux
     	return glfwWindowShouldClose(m_Window);
     }
 
-    void ImRenderer::Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh)
+    void ImRenderer::Submit(const glm::mat4 &transform, Camera &cam, const Mesh &mesh)
     {
+        auto view = glm::lookAt(cam.transform->Translation, cam.transform->Translation + cam.transform->Rotation, cam.cam->Up);
+        auto proj = glm::perspective(glm::radians(cam.cam->FOV), (float)cam.cam->Width / (float)cam.cam->Height, cam.cam->fNear, cam.cam->fFar);
         mesh.Vao.Bind();
         mesh.Ibo.Bind();
         if(!m_Shader.has_value())
@@ -170,6 +172,16 @@ namespace Sauce::Linux
 
         glDrawElements(GL_TRIANGLES, mesh.Ibo.getCount(), GL_UNSIGNED_INT, nullptr);
     }
+
+    float ImRenderer::GetTime() const
+    {
+    	return glfwGetTime();
+    }
+
+	void ImRenderer::PollEvents() const
+	{
+		glfwPollEvents();
+	}
 
 	ImRenderer::ImRenderer()
 	{

@@ -7,6 +7,7 @@
 #include <memory>
 #include <optional>
 
+#include "ECS/Components.h"
 #include "GLFW/glfw3.h"
 
 #include "Input/InputSystem.h"
@@ -28,9 +29,11 @@ namespace Sauce::Linux
 		void SetShader(const Shader &shader);
 		uint32_t GetWinWidth() const;
 		uint32_t GetWinHeight() const;
-        void Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh);
+        void Submit(const glm::mat4 &transform, Camera &cam, const Mesh &mesh);
         inline GLFWwindow *GetWindow() const { return m_Window; }
         bool WindowShouldClose() const;
+        float GetTime() const;
+        void PollEvents() const;
 	private:
 		uint32_t m_Width {}, m_Height {};
 		GLFWwindow *m_Window;

@@ -14,6 +14,7 @@
 #include "ECS/Entity.h"
 #include "ECS/ScriptableEntity.h"
 
+#include "Render/IRenderer.h"
 #include "Render/Texture.h"
 
 #include "glm/trigonometric.hpp"
@@ -97,37 +98,27 @@ namespace Sauce
 
         bool foundMainCam {false};
         //main cam
-        glm::mat4 view = {1.0f};
-        glm::mat4 proj = {1.0f};
-        uint32_t width = 0, height = 0;
-        auto camView = m_Registry.view<const CameraComponent, const TransformComponent>();
+        Camera camera;
+        auto camView = m_Registry.view<CameraComponent, TransformComponent>();
         for(auto entity : camView)
         {
-            auto cam = camView.get<const CameraComponent>(entity);
-            width = cam.Width;
-			height = cam.Height;
+            auto *cam = &camView.get<const CameraComponent>(entity);
 
-            if(cam.IsAdjustable)
+            float width = m_Renderer->GetWinWidth(), height = m_Renderer->GetWinHeight();
+            if(cam->IsAdjustable)
             {
-                if(cam.Width != m_Renderer->GetWinWidth())
-                {
-                    width = m_Renderer->GetWinWidth();
-                    cam.Width = m_Renderer->GetWinWidth();
-                }
-
-                if(cam.Height != m_Renderer->GetWinHeight())
-                {
-                    height = m_Renderer->GetWinHeight();
-                    cam.Height = m_Renderer->GetWinHeight();
-                }
+                if(cam->Width != width)
+                    cam->Width = width;
+                if(cam->Height != height)
+                    cam->Height = height;
             }
 
-            if(cam.IsMain)
+            if(cam->IsMain)
             {
-                auto &transform = m_Registry.get<TransformComponent>(entity);
+                auto *transform = &m_Registry.get<TransformComponent>(entity);
 
-                view = glm::lookAt(transform.Translation, transform.Translation + transform.Rotation, cam.Up);
-                proj = glm::perspective(glm::radians(cam.FOV), (float)width / (float)height, F_NEAR, F_FAR);
+                camera.cam = cam;
+                camera.transform = transform;
                 foundMainCam = true;
             }
         }
@@ -148,7 +139,7 @@ namespace Sauce
 
             p_AssetSystem->p_Textures[texture.slot].texture->Bind();
 
-            m_Renderer->Submit(m_Registry.get<TransformComponent>(entity), view, proj, *meshRef);
+            m_Renderer->Submit(m_Registry.get<TransformComponent>(entity), camera, *meshRef);
         }
 
         for(auto entity : unTextured)
@@ -161,7 +152,7 @@ namespace Sauce
 
             p_AssetSystem->p_Textures[texture.slot].texture->Bind();
 
-            m_Renderer->Submit(transform, view, proj, *meshRef);
+            m_Renderer->Submit(transform, camera, *meshRef);
         }
     }
 

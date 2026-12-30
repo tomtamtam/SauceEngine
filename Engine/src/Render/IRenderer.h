@@ -6,6 +6,7 @@
 #include <memory>
 #include <string>
 
+#include "ECS/Components.h"
 #include "Input/InputSystem.h"
 
 #include "Render/Mesh.h"
@@ -21,6 +22,12 @@ namespace Sauce
 		AGI
 	};
 
+	struct Camera
+	{
+	    TransformComponent *transform;
+		CameraComponent *cam;
+	};
+
 	class IRenderer
 	{
 	public:
@@ -33,6 +40,9 @@ namespace Sauce
 		virtual uint32_t GetWinHeight() const = 0;
 		virtual bool WindowShouldClose() const = 0;
 
-        virtual void Submit(const glm::mat4 &transform, const glm::mat4 &view, const glm::mat4 &proj, const Mesh &mesh) = 0;
+        virtual void Submit(const glm::mat4 &transform, Camera &cam, const Mesh &mesh) = 0;
+
+        virtual float GetTime() const = 0;
+        virtual void PollEvents() const = 0;
 	};
 }

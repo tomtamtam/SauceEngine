@@ -11,13 +11,13 @@
 #include "Editor/UI/Core/Actions.h"
 #include "Editor/UI/Core/CommandStack.h"
 #include "Editor/UI/Core/Console.h"
-#include "Editor/UI/Core/EditorCam.h"
 #include "Editor/UI/Core/Project.h"
 #include "Editor/UI/Core/Settings.h"
 
 #include "Platform/Linux/ImGui/Renderer.h"
 
 #include "Render/Framebuffer.h"
+#include "Render/IRenderer.h"
 #include "Render/Shader.h"
 
 #include "entt/entity/fwd.hpp"
@@ -53,7 +53,7 @@ public:
 	Actions actions;
 	Settings settings;
 
-	EditorCam cam;
+	Sauce::Camera cam;
 
 	float dt = 0;
 };

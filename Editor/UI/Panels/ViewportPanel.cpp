@@ -10,18 +10,12 @@ ViewportPanel::ViewportPanel(EditorContext &ctx)
 
 void ViewportPanel::DrawItems(uint32_t width, uint32_t height)
 {
-    glm::mat4 view = {1.0f};
-    glm::mat4 proj = {1.0f};
-
-    view = glm::lookAt(m_Ctx.cam.transform.Translation, m_Ctx.cam.transform.Translation + m_Ctx.cam.transform.Rotation, m_Ctx.cam.cam.Up);
-    proj = glm::perspective(glm::radians(m_Ctx.cam.cam.FOV), (float)width / (float)height, F_NEAR, F_FAR);
-
     auto meshView = m_Ctx.scene->m_Registry.view<Sauce::MeshInstance>();
     for(auto entity : meshView)
     {
         if(!m_Ctx.scene->m_Registry.get<Sauce::MeshInstance>(entity).IsVisible) continue;
         auto meshId = m_Ctx.scene->m_Registry.get<Sauce::MeshInstance>(entity).meshId;
-        m_Ctx.renderer->Submit(m_Ctx.scene->m_Registry.get<Sauce::TransformComponent>(entity), view, proj, *m_Ctx.scene->p_AssetSystem->p_Meshes.at(meshId).mesh);
+        m_Ctx.renderer->Submit(m_Ctx.scene->m_Registry.get<Sauce::TransformComponent>(entity), m_Ctx.cam, *m_Ctx.scene->p_AssetSystem->p_Meshes.at(meshId).mesh);
     }
 }
 
@@ -29,7 +23,7 @@ void ViewportPanel::UpdateInput()
 {
    float x = 0, y = 0, z = 0;
 
-   m_Ctx.cam.cam.FOV -= 2000 * m_Ctx.dt * m_Ctx.inputSystem->GetMouseScrollY();
+   m_Ctx.cam.cam->FOV -= 2000 * m_Ctx.dt * m_Ctx.inputSystem->GetMouseScrollY();
    if(m_Ctx.inputSystem->GetKeyDown(GLFW_KEY_W))
    {
        z -= 2 * m_Ctx.dt;
@@ -54,7 +48,7 @@ void ViewportPanel::UpdateInput()
    {
        x -= 2 * m_Ctx.dt;
    }
-   m_Ctx.cam.transform.Translate({x, y, z});
+   m_Ctx.cam.transform->Translate({x, y, z});
 
    if(m_Ctx.inputSystem->GetMouseButtonJustPressed(GLFW_MOUSE_BUTTON_RIGHT))
    {
@@ -64,8 +58,8 @@ void ViewportPanel::UpdateInput()
    if(m_Ctx.inputSystem->GetMouseButtonDown(GLFW_MOUSE_BUTTON_RIGHT))
    {
        m_MousePos = m_Ctx.inputSystem->GetMousePos();
-       m_Ctx.cam.transform.Rotation.x += (m_MousePos.x - m_PrevMousePos.x) * m_Ctx.dt * 10;
-       m_Ctx.cam.transform.Rotation.y -= (m_MousePos.y - m_PrevMousePos.y) * m_Ctx.dt * 10;
+       m_Ctx.cam.transform->Rotation.x += (m_MousePos.x - m_PrevMousePos.x) * m_Ctx.dt * 10;
+       m_Ctx.cam.transform->Rotation.y -= (m_MousePos.y - m_PrevMousePos.y) * m_Ctx.dt * 10;
        m_PrevMousePos = m_MousePos;
    }
 }

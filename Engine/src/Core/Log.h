@@ -1,8 +1,7 @@
 #pragma once
 
+#include "Engine/vendor/utils_hpp/escapes.hpp"
 #include <print>
-
-#include "utils_hpp/escapes.hpp"
 
 namespace Sauce
 {
